@@ -17,11 +17,14 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/shorten', { longUrl });
-      const fullShortUrl = `http://localhost:8000/${response.data.shortCode}`;
+      const backendUrl = 'https://short-link-krpo.onrender.com'; 
+      const response = await axios.post(`${backendUrl}/api/shorten`, { longUrl });
+      const fullShortUrl = `${backendUrl}/${response.data.shortCode}`;
+      
       setShortUrl(fullShortUrl);
+
     } catch (err) {
-      setError(err.response?.data?.error || 'Something went wrong. Please enter a valid URL.');
+      setError(err.response?.data?.error || 'Something went wrong. The server might be starting up.');
     } finally {
       setLoading(false);
     }
