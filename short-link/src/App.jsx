@@ -17,7 +17,7 @@ function App() {
     setLoading(true);
 
     try {
-      const backendUrl = 'https://short-link-krpo.onrender.com'; 
+      const backendUrl = 'https://short-link-vpci.onrender.com'; 
       const response = await axios.post(`${backendUrl}/api/shorten`, { longUrl });
       const fullShortUrl = `${backendUrl}/${response.data.shortCode}`;
       
